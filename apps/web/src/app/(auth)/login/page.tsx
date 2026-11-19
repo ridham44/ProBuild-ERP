@@ -3,14 +3,15 @@ import { redirect } from 'next/navigation';
 import { BrandMark } from '@/components/common/brand-mark';
 import { LoginForm } from '@/features/auth/components/login-form';
 import { getServerSession } from '@/features/auth/server';
+import { DEMO_ACCOUNT } from '@/features/marketing/demo';
 import { safeNextPath } from '@/lib/safe-redirect';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
-type SearchParams = Promise<{ next?: string; reason?: string; reset?: string }>;
+type SearchParams = Promise<{ next?: string; reason?: string; reset?: string; demo?: string }>;
 
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
-  const { next, reason, reset } = await searchParams;
+  const { next, reason, reset, demo } = await searchParams;
   const destination = safeNextPath(next);
   const session = await getServerSession();
   if (session.status === 'ok')
@@ -29,6 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
       </div>
       <LoginForm
         next={destination}
+        prefill={demo === '1' ? DEMO_ACCOUNT : undefined}
         notice={reset === '1' ? 'reset' : reason === 'expired' ? 'expired' : null}
       />
     </div>

@@ -29,7 +29,15 @@ export function loginErrorMessage(error: unknown): string {
   return 'Cannot reach the server. Check your connection and try again.';
 }
 
-export function LoginForm({ next, notice }: { next: string; notice: LoginNotice }) {
+export function LoginForm({
+  next,
+  notice,
+  prefill,
+}: {
+  next: string;
+  notice: LoginNotice;
+  prefill?: LoginInput;
+}) {
   const router = useRouter();
   const login = useLogin();
   const {
@@ -38,7 +46,7 @@ export function LoginForm({ next, notice }: { next: string; notice: LoginNotice 
     formState: { errors },
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: prefill?.email ?? '', password: prefill?.password ?? '' },
   });
 
   const submitting = login.isPending || login.isSuccess;

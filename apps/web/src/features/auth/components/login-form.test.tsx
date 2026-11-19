@@ -43,6 +43,17 @@ beforeEach(() => {
 });
 
 describe('LoginForm', () => {
+  it('prefills the fields when credentials are provided', () => {
+    const client = new QueryClient();
+    render(
+      <QueryClientProvider client={client}>
+        <LoginForm next="/" notice={null} prefill={{ email: 'demo@x.test', password: 'Demo-Pass-1' }} />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByLabelText('Email')).toHaveValue('demo@x.test');
+    expect(screen.getByLabelText('Password')).toHaveValue('Demo-Pass-1');
+  });
+
   it('validates before calling the API', async () => {
     const user = userEvent.setup();
     renderForm();

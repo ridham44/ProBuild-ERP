@@ -47,7 +47,7 @@ export function DemoSection({ signedIn }: { signedIn: boolean }) {
             <CopyField label="Password" value={DEMO_ACCOUNT.password} />
           </div>
           <Link
-            href={signedIn ? '/' : '/login'}
+            href={signedIn ? '/' : '/login?demo=1'}
             className={cn(cta.primary, 'mt-7 w-full focus-visible:ring-offset-sidebar')}
           >
             {signedIn ? 'Open dashboard' : 'Continue to sign in'}

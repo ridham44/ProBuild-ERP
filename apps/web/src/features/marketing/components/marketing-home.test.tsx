@@ -31,7 +31,8 @@ describe('MarketingHome', () => {
       if (href.startsWith('#')) {
         expect(container.querySelector(href), `missing section for ${href}`).not.toBeNull();
       } else {
-        expect(APP_ROUTES, `unexpected route ${href}`).toContain(href);
+        const path = href.split('?')[0] ?? href;
+        expect(APP_ROUTES, `unexpected route ${href}`).toContain(path);
       }
     }
   });
