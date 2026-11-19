@@ -7,7 +7,7 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "generate": "openapi-typescript openapi.json -o src/schema.d.ts",
-    "build": "node init && tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src",
     "test": "vitest run --passWithNoTests"
